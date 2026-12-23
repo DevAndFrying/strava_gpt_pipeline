@@ -10,3 +10,4 @@ dist
 .garmin-activities.json
 .garmin-activities.json.tmp
 npm-debug.log
+garmin-mcp

@@ -1,0 +1,16 @@
+services:
+  garmin-mcp:
+    build:
+      context: ..
+      dockerfile: garmin-mcp/Dockerfile
+    restart: unless-stopped
+    environment:
+      GARMIN_PERSONAL_API_KEY: ${GARMIN_PERSONAL_API_KEY:?Set GARMIN_PERSONAL_API_KEY in .env}
+      MCP_TOKEN: ${MCP_TOKEN:?Set MCP_TOKEN in .env}
+      # "Today" follows this. Change it if you move.
+      TZ: ${TZ:-America/Chicago}
+    ports:
+      # This computer only. The tunnel is what makes it reachable over HTTPS.
+      - "127.0.0.1:8787:8787"
+    volumes:
+      - ./fit:/fit:ro

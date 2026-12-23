@@ -1,0 +1,22 @@
+{
+  "name": "garmin-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local, read-only MCP server for Garmin wellness and run data from the Personal API and FIT files",
+  "type": "module",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "start:http": "node server.js --http",
+    "check": "node server.js --check",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@garmin/fitsdk": "^21.223.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "fflate": "^0.8.4",
+    "zod": "^4.6.7"
+  }
+}

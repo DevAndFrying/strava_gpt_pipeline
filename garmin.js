@@ -207,7 +207,14 @@ function createGarminService({ dataDir, fetchImpl = (...args) => fetch(...args),
     return { content, filename: `garmin-${id}.fit` };
   }
 
-  return { getState, saveKey, sync, downloadFit };
+  /** Reads one JSON endpoint of the Personal API. Used by garmin-mcp. */
+  async function getData(pathname, params) {
+    const key = await getKey();
+    if (!key) throw apiError("Set GARMIN_PERSONAL_API_KEY, or save a Garmin key in the app.", 400);
+    return getJson(pathname, key, params);
+  }
+
+  return { getState, saveKey, sync, downloadFit, getData };
 }
 
 module.exports = { createGarminService };

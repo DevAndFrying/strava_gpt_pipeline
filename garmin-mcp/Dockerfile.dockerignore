@@ -1,0 +1,6 @@
+*
+!garmin.js
+!garmin-mcp/package.json
+!garmin-mcp/package-lock.json
+!garmin-mcp/server.js
+!garmin-mcp/lib
